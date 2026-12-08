@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agile Methodology Applied to Zomato · Khushi Trivedi</title>
+<meta name="description" content="An individual academic case study by Khushi Trivedi applying Agile methods, process mapping and Kanban prototyping to a food delivery operation. Graded A at The Maharaja Sayajirao University of Baroda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --band-a:#F4C542;   /* mustard */
+  --band-b:#FFFDF6;   /* warm white */
+  --band-c:#1E1A14;   /* espresso */
+  --ink:#1E1A14; --ink-soft:#4A4236; --on-dark:#FFF6DC; --on-dark-soft:#D9CBA6;
+  --chili:#D8432B; --leaf:#2F7D4F; --paper:#FFFFFF; --line:#1E1A14;
+  --note-1:#FFE27A; --note-2:#FFB8A3; --note-3:#B6E3C4;
+  --display:"Bricolage Grotesque",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --band-a:#2A2212; --band-b:#16130E; --band-c:#0F0C08;
+    --ink:#FFF1CC; --ink-soft:#CDBF9C; --on-dark:#FFF1CC; --on-dark-soft:#BFAF88;
+    --chili:#FF7A5C; --leaf:#6CCB91; --paper:#231D14; --line:#5A4D35;
+    --note-1:#5A4A16; --note-2:#5C2E22; --note-3:#21452F;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--band-a);color:var(--ink);font:400 18px/1.6 var(--display)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;font-family:var(--display);line-height:1}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+.band{padding:88px 0}
+.band-a{background:var(--band-a)}
+.band-b{background:var(--band-b)}
+.band-c{background:var(--band-c);color:var(--on-dark)}
+.band-c h2{color:var(--on-dark)}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:24px;max-width:16ch}
+.lede{font-size:1.2rem}
+
+/* HERO: title + receipt */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding:72px 0 96px}
+.kicker{font-family:var(--mono);font-size:.85rem;margin-bottom:20px;color:var(--ink-soft)}
+h1{font-size:clamp(3rem,8.5vw,6.4rem);font-weight:800;letter-spacing:-.045em;line-height:.92;margin-bottom:28px}
+h1 span{display:block}
+.hero p{font-size:1.15rem;color:var(--ink-soft)}
+.receipt{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.9rem;padding:28px 26px 34px;transform:rotate(1.6deg);box-shadow:0 18px 40px -18px rgba(30,26,20,.45);position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px}
+.receipt .r-head{text-align:center;margin-bottom:14px}
+.receipt .r-head strong{display:block;font-size:1.05rem}
+.dash{border-top:1px dashed var(--line);margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.total{font-size:1.25rem;font-weight:500}
+.total b{color:var(--chili);font-size:1.6rem}
+.thanks{text-align:center;color:var(--ink-soft);margin-top:12px}
+
+/* ROUTE: real sequence */
+.route{position:relative;margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:26px;border-top:4px dotted var(--on-dark-soft)}
+.stop{position:relative;text-align:center}
+.pin{width:52px;height:52px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--band-a);color:var(--ink);border:4px solid var(--band-c);position:relative}
+.stop:last-child .pin{background:var(--chili);color:#fff}
+.stop strong{display:block;font-size:1.05rem}
+.stop span{font-size:.88rem;color:var(--on-dark-soft)}
+
+/* SPRINT WHEEL */
+.wheel-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.wheel{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%}
+.spoke{position:absolute;width:46%;text-align:center;font-weight:600;font-size:1rem}
+.spoke small{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+.s1{top:2%;left:27%}.s2{top:42%;right:-6%}.s3{bottom:2%;left:27%}.s4{top:42%;left:-6%}
+.wheel .core{position:absolute;inset:36%;border-radius:50%;background:var(--chili);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.1}
+
+/* VENN FRAMEWORK */
+.venn{position:relative;height:420px;max-width:560px;margin:40px auto 0}
+.circle{position:absolute;width:250px;height:250px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:600;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.circle{mix-blend-mode:screen}}
+.circle span{font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+.c1{left:2%;top:0;background:var(--note-1);padding-right:80px;padding-bottom:70px}
+.c2{right:2%;top:0;background:var(--note-2);padding-left:80px;padding-bottom:70px}
+.c3{left:50%;transform:translateX(-50%);bottom:0;background:var(--note-3);padding-top:90px}
+.center-tag{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--band-c);color:var(--on-dark);font-family:var(--mono);font-size:.78rem;padding:6px 10px;border-radius:4px;white-space:nowrap;z-index:2}
+
+/* STICKY NOTE KANBAN */
+.board-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.board-top p{margin:0;color:var(--on-dark-soft)}
+.reset{font:500 .9rem var(--mono);background:transparent;color:var(--on-dark);border:1.5px solid var(--on-dark-soft);border-radius:999px;padding:8px 16px;cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.lane h3{font-family:var(--mono);font-weight:500;font-size:.95rem;color:var(--on-dark-soft);border-bottom:1.5px solid var(--on-dark-soft);padding-bottom:8px;margin-bottom:18px;display:flex;justify-content:space-between}
+.note{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:600 1rem/1.3 var(--display);color:#1E1A14;padding:18px 16px 22px;margin-bottom:16px;box-shadow:0 8px 16px -8px rgba(0,0,0,.6)}
+.note small{display:block;font:400 .8rem var(--mono);margin-top:8px;opacity:.75}
+.lane[data-col="todo"] .note{background:#FFE27A;transform:rotate(-1.2deg)}
+.lane[data-col="doing"] .note{background:#FFB8A3;transform:rotate(1deg)}
+.lane[data-col="done"] .note{background:#B6E3C4;transform:rotate(-.6deg);cursor:default}
+.hint{font-family:var(--mono);font-size:.8rem;color:var(--on-dark-soft);margin-top:8px}
+
+/* IMPACT */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:3px solid var(--ink)}
+.impact div{padding:24px 24px 0 0}
+.impact h3{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+
+/* GRADE */
+.grade{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.big-a{font-weight:800;font-size:clamp(9rem,22vw,16rem);line-height:.8;letter-spacing:-.06em;color:var(--chili)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+.tags li{font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px}
+
+footer{background:var(--band-c);color:var(--on-dark-soft);padding:40px 0 48px;font-family:var(--mono);font-size:.85rem}
+footer p{max-width:none;margin:0 0 6px}
+footer a{color:var(--on-dark)}
+
+@media (max-width:860px){
+  .hero,.wheel-wrap,.grade{grid-template-columns:1fr}
+  .receipt{transform:rotate(0)}
+  .route{grid-template-columns:1fr 1fr;row-gap:32px}
+  .route::before{display:none}
+  .board{grid-template-columns:1fr}
+  .impact{grid-template-columns:1fr}
+  .venn{height:auto;display:grid;gap:12px}
+  .circle,.c1,.c2,.c3{position:static;transform:none;width:auto;height:auto;border-radius:16px;padding:18px;mix-blend-mode:normal}
+  .center-tag{position:static;transform:none;justify-self:center}
+  .band{padding:64px 0}
+  .spoke{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <p class="kicker">Individual case study · MSU Baroda · 2024</p>
+    <h1><span>Agile,</span><span>delivered.</span></h1>
+    <p>What happens when a food delivery operation borrows the habits of a software team? A study of Zomato’s order pipeline, redesigned around sprints, stand-ups and shared Kanban boards.</p>
+  </div>
+  <div class="receipt" aria-label="Project summary">
+    <div class="r-head"><strong>ORDER #AGILE-2024</strong>Agile Methodology Applied to Zomato</div>
+    <div class="dash"></div>
+    <div class="row"><span>Process mapping</span><span>×1</span></div>
+    <div class="row"><span>Sprint planning</span><span>×1</span></div>
+    <div class="row"><span>Daily stand-ups</span><span>×1</span></div>
+    <div class="row"><span>Kanban prototype</span><span>×1</span></div>
+    <div class="row"><span>Modular framework</span><span>×1</span></div>
+    <div class="dash"></div>
+    <div class="row"><span>Prepared by</span><span>Khushi Trivedi</span></div>
+    <div class="row"><span>Team size</span><span>Solo</span></div>
+    <div class="row"><span>Timeline</span><span>Jan–Mar 2024</span></div>
+    <div class="dash"></div>
+    <div class="row total"><span>GRADE</span><b>A</b></div>
+    <p class="thanks">Thank you for reading</p>
+  </div>
+</header>
+
+<section class="band band-b">
+  <div class="wrap">
+    <h2>Three groups, one order</h2>
+    <p class="lede">Every delivery depends on developers who run the app, restaurant partners who cook the food, and delivery executives who carry it. When they don’t communicate well, orders slow down and customers feel it.</p>
+    <p>This project asked whether Agile practices, built for software teams, could make that coordination faster and easier to see.</p>
+  </div>
+</section>
+
+<section class="band band-c">
+  <div class="wrap">
+    <h2>Following an order from app to door</h2>
+    <p>A detailed process map of the delivery pipeline, used to find where hand-offs break down and delays build up.</p>
+    <div class="route">
+      <div class="stop"><div class="pin">1</div><strong>Order placed</strong><span>In the app</span></div>
+      <div class="stop"><div class="pin">2</div><strong>Accepted</strong><span>By the restaurant</span></div>
+      <div class="stop"><div class="pin">3</div><strong>Prepared</strong><span>In the kitchen</span></div>
+      <div class="stop"><div class="pin">4</div><strong>Rider assigned</strong><span>Executive matched</span></div>
+      <div class="stop"><div class="pin">5</div><strong>Picked up</strong><span>Hand-off point</span></div>
+      <div class="stop"><div class="pin">6</div><strong>Delivered</strong><span>At the door</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-a">
+  <div class="wrap wheel-wrap">
+    <div>
+      <h2>A rhythm that keeps improving</h2>
+      <p class="lede">The redesign runs in repeating sprints. Problems found in one cycle feed straight into the plan for the next, so they’re fixed instead of piling up.</p>
+    </div>
+    <div class="wheel" role="img" aria-label="Sprint cycle: planning, daily stand-ups, review, feedback, repeating">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/></svg>
+      <div class="spoke s1">Sprint planning<small>Pick the focus</small></div>
+      <div class="spoke s2">Daily stand-ups<small>Surface blockers</small></div>
+      <div class="spoke s3">Review<small>What changed?</small></div>
+      <div class="spoke s4">Feedback<small>Learn and adjust</small></div>
+      <div class="core">Repeat<br>every sprint</div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-b">
+  <div class="wrap">
+    <h2>Where the three groups meet</h2>
+    <p class="lede">A modular coordination framework gives everyone the same view of what’s happening, so an issue raised by one group is seen by the others.</p>
+    <div class="venn">
+      <div class="circle c1">Developers<span>App and platform</span></div>
+      <div class="circle c2">Restaurant partners<span>Preparation</span></div>
+      <div class="circle c3">Delivery executives<span>Pickup and drop-off</span></div>
+      <div class="center-tag">shared Kanban board</div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-c">
+  <div class="wrap">
+    <div class="board-top">
+      <div>
+        <h2>Try the Kanban prototype</h2>
+        <p>Tap a note to move it along the sprint.</p>
+      </div>
+      <button type="button" class="reset" id="reset">Reset board</button>
+    </div>
+    <div class="board">
+      <div class="lane" data-col="todo"><h3>To do <span></span></h3></div>
+      <div class="lane" data-col="doing"><h3>In sprint <span></span></h3></div>
+      <div class="lane" data-col="done"><h3>Done <span></span></h3></div>
+    </div>
+    <p class="hint">An illustrative board in the style of the prototypes built for the project.</p>
+  </div>
+</section>
+
+<section class="band band-a">
+  <div class="wrap">
+    <h2>What it was designed to improve</h2>
+    <div class="impact">
+      <div><h3>Speed</h3><p>Bottlenecks are found and fixed sprint by sprint.</p></div>
+      <div><h3>Coordination</h3><p>Restaurants and riders share one view of every order.</p></div>
+      <div><h3>Satisfaction</h3><p>Fewer delays and more reliable updates for customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-b">
+  <div class="wrap grade">
+    <div class="big-a" aria-label="Grade A">A</div>
+    <div>
+      <h2>Graded A</h2>
+      <p class="lede">Researched, analyzed and designed independently, and graded A for its analysis, planning and execution.</p>
+      <ul class="tags" aria-label="Skills">
+        <li>Agile project management</li><li>Process mapping</li><li>Kanban</li><li>Sprint planning</li><li>Workflow analysis</li><li>Stakeholder coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Khushi Trivedi · <a href="https://www.linkedin.com/in/khushi-trivedi444/">LinkedIn</a> · <a href="https://github.com/kt413">GitHub</a></p>
+    <p>An independent academic case study. Not affiliated with or endorsed by Zomato.</p>
+  </div>
+</footer>
+
+<script>
+const START={
+  todo:[["Map current order flow","process mapping"],["Plan first sprint","sprint planning"],["Open partner feedback channel","coordination"]],
+  doing:[["Daily stand-up template","team rhythm"],["Rider hand-off checklist","pickup step"]],
+  done:[["Identify bottlenecks","analysis"]]
+};
+const ORDER=["todo","doing","done"];
+let state;
+function reset(){state=JSON.parse(JSON.stringify(START));render();}
+function render(){
+  document.querySelectorAll(".lane").forEach(lane=>{
+    const key=lane.dataset.col;
+    lane.querySelectorAll(".note").forEach(n=>n.remove());
+    lane.querySelector("h3 span").textContent=state[key].length;
+    state[key].forEach((item,i)=>{
+      const b=document.createElement("button");
+      b.type="button";b.className="note";b.textContent=item[0];
+      const s=document.createElement("small");s.textContent=item[1];b.appendChild(s);
+      if(key==="done"){b.disabled=true;b.setAttribute("aria-label",item[0]+", done");}
+      else{
+        const next=ORDER[ORDER.indexOf(key)+1];
+        b.setAttribute("aria-label","Move "+item[0]+" to "+(next==="doing"?"in sprint":"done"));
+        b.addEventListener("click",()=>{state[key].splice(i,1);state[next].push(item);render();});
+      }
+      lane.appendChild(b);
+    });
+  });
+}
+document.getElementById("reset").addEventListener("click",reset);
+reset();
+</script>
+</body>
+</html>
